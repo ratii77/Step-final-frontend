@@ -1,0 +1,36 @@
+<section class="verify-container">
+  <div class="verify-card">
+    <h2 class="title">Verify your email</h2>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="verify-form">
+      <label>Email</label>
+      <input
+        type="email"
+        formControlName="email"
+        placeholder="Enter your email"
+        [class.invalid]="
+          form.get('email')?.invalid && form.get('email')?.touched
+        "
+      />
+
+      <label>Verification Code</label>
+      <input
+        type="text"
+        formControlName="code"
+        placeholder="Enter verification code"
+        [class.invalid]="form.get('code')?.invalid && form.get('code')?.touched"
+      />
+
+      <div *ngIf="error" class="error-message">{{ error }}</div>
+      <div *ngIf="success" class="success-message">{{ success }}</div>
+
+      <button type="submit" [disabled]="loading">
+        {{ loading ? "Verifying..." : "Verify" }}
+      </button>
+
+      <p class="login-link">
+        <a routerLink="/auth/login">Back to login</a>
+      </p>
+    </form>
+  </div>
+</section>

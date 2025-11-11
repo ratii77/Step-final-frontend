@@ -1,0 +1,38 @@
+<section class="login-container">
+  <div class="login-card">
+    <h2 class="title">Sign in to <span>RATI_SHOP</span></h2>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="login-form">
+      <label>Email</label>
+      <input
+        type="email"
+        formControlName="email"
+        placeholder="Enter your email"
+        [class.invalid]="
+          form.get('email')?.invalid && form.get('email')?.touched
+        "
+      />
+
+      <label>Password</label>
+      <input
+        type="password"
+        formControlName="password"
+        placeholder="Enter your password"
+        [class.invalid]="
+          form.get('password')?.invalid && form.get('password')?.touched
+        "
+      />
+
+      <div *ngIf="error" class="error-message">{{ error }}</div>
+
+      <button type="submit" [disabled]="loading">
+        {{ loading ? "Signing in..." : "Sign in" }}
+      </button>
+
+      <p class="register-link">
+        Don’t have an account?
+        <a routerLink="/auth/register">Create one</a>
+      </p>
+    </form>
+  </div>
+</section>

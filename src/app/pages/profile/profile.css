@@ -1,0 +1,49 @@
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.bg-gradient-to-r {
+  background: linear-gradient(to right, #3b82f6, #2563eb);
+}
+
+.bg-primary-600 {
+  background-color: #2563eb;
+}
+
+.text-white {
+  color: #fff;
+}
+
+.rounded-xl {
+  border-radius: 1rem;
+}
+
+.shadow-lg {
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+
+.border-b {
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.px-8 {
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+.py-6 {
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+.py-12 {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+.btn-red {
+  background-color: #ef4444;
+  color: white;
+}
+.btn-red:hover {
+  background-color: #dc2626;
+}

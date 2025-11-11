@@ -1,0 +1,49 @@
+.btn-primary {
+  background-color: #2563eb;
+  color: white;
+  padding: 0.625rem 1rem;
+  border-radius: 0.375rem;
+  font-weight: 500;
+}
+
+.btn-primary:hover {
+  background-color: #1e40af;
+}
+
+textarea,
+select,
+input {
+  border: 1px solid #cbd5e1;
+}
+
+.rounded-lg {
+  border-radius: 0.5rem;
+}
+
+.bg-white {
+  background-color: white;
+}
+
+.text-primary-700 {
+  color: #1d4ed8;
+}
+
+.text-slate-600 {
+  color: #475569;
+}
+
+.text-slate-800 {
+  color: #1e293b;
+}
+
+.border {
+  border: 1px solid #e2e8f0;
+}
+
+.p-4 {
+  padding: 1rem;
+}
+
+.mt-4 {
+  margin-top: 1rem;
+}

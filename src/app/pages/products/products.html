@@ -1,0 +1,38 @@
+<section class="container py-8">
+  <h1 class="text-2xl font-semibold text-slate-800">Products</h1>
+  <div class="mt-6 grid gap-6 lg:grid-cols-4">
+    <aside class="lg:col-span-1 space-y-4">
+      <div class="rounded-lg border bg-white p-4">
+        <h3 class="font-medium text-slate-700">Category</h3>
+        <div class="mt-2 flex flex-wrap gap-2">
+          <button
+            class="text-sm px-3 py-1 rounded-full border"
+            [class.bg-primary-600]="!activeCategoryId()"
+            [class.text-white]="!activeCategoryId()"
+            (click)="selectCategory(null)"
+          >
+            All
+          </button>
+          <button
+            *ngFor="let c of categories()"
+            class="text-sm px-3 py-1 rounded-full border"
+            [class.bg-primary-600]="activeCategoryId() === c.id"
+            [class.text-white]="activeCategoryId() === c.id"
+            (click)="selectCategory(c.id)"
+          >
+            {{ c.name }}
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="lg:col-span-3">
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+        <app-product-card
+          *ngFor="let p of products()"
+          [product]="p"
+        ></app-product-card>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,125 @@
+<section class="container py-12">
+  <h1 class="title">Admin Dashboard</h1>
+  <div class="grid md:grid-cols-3 gap-6 mt-6">
+    <!-- Categories Sidebar -->
+    <aside class="sidebar">
+      <h3>Categories</h3>
+      <form class="mt-3 flex gap-2" (ngSubmit)="createCategory()">
+        <input
+          [(ngModel)]="newCategory"
+          name="newCategory"
+          placeholder="New category"
+        />
+        <button class="btn-primary" type="submit">Create</button>
+      </form>
+      <ul class="mt-4">
+        <li *ngFor="let c of categories">
+          <div *ngIf="editingCategoryId !== c.id">{{ c.name }}</div>
+          <input
+            *ngIf="editingCategoryId === c.id"
+            [(ngModel)]="editCategoryName"
+          />
+          <div class="flex gap-2">
+            <button
+              *ngIf="editingCategoryId !== c.id"
+              (click)="startEditCategory(c)"
+            >
+              Edit
+            </button>
+            <button
+              *ngIf="editingCategoryId === c.id"
+              (click)="saveEditCategory(c)"
+            >
+              Save
+            </button>
+            <button (click)="deleteCategory(c.id)" class="text-red">
+              Delete
+            </button>
+          </div>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Products -->
+    <main class="main-content">
+      <div class="product-card">
+        <h3>Products</h3>
+        <form
+          class="grid grid-cols-1 md:grid-cols-3 gap-2 mt-3"
+          (ngSubmit)="createProduct()"
+        >
+          <input [(ngModel)]="prodTitle" name="prodTitle" placeholder="Title" />
+          <input
+            [(ngModel)]="prodPrice"
+            name="prodPrice"
+            type="number"
+            placeholder="Price"
+          />
+          <select [(ngModel)]="prodCategoryId" name="prodCategoryId">
+            <option *ngFor="let c of categories" [value]="c.id">
+              {{ c.name }}
+            </option>
+          </select>
+          <input
+            [(ngModel)]="prodImage"
+            name="prodImage"
+            placeholder="Image URL"
+            class="col-span-3"
+          />
+          <textarea
+            [(ngModel)]="prodDescription"
+            name="prodDescription"
+            placeholder="Description"
+            class="col-span-3"
+          ></textarea>
+          <div class="col-span-3 text-right">
+            <button class="btn-primary">Create Product</button>
+          </div>
+        </form>
+
+        <div class="mt-6 space-y-3">
+          <div *ngFor="let p of products" class="product-row">
+            <div>
+              <div class="font-medium">{{ p.title }}</div>
+              <div class="text-sm text-slate-500">{{ p.description }}</div>
+            </div>
+            <div class="flex gap-2">
+              <button (click)="editProduct(p)">Edit</button>
+              <button (click)="toggleReviews(p)">Reviews</button>
+              <button (click)="deleteProduct(p.id)" class="text-red">
+                Delete
+              </button>
+            </div>
+            <div *ngIf="visibleReviews[p.id || 0]" class="mt-3">
+              <div *ngIf="productReviews[p.id || 0]?.length; else noReviews">
+                <div
+                  *ngFor="let r of productReviews[p.id || 0]"
+                  class="review-row"
+                >
+                  <div>
+                    <div class="font-medium">Rating: {{ r.rate }} / 5</div>
+                    <div class="text-sm text-slate-600">{{ r.content }}</div>
+                  </div>
+                  <div class="flex gap-2">
+                    <button (click)="editReview(r, p.id || 0)">Edit</button>
+                    <button
+                      (click)="deleteReview(r.id || 0, p.id || 0)"
+                      class="text-red"
+                    >
+                      Delete
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <ng-template #noReviews>
+                <div class="text-sm text-slate-500 mt-2">
+                  No reviews for this product.
+                </div>
+              </ng-template>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</section>

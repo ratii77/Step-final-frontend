@@ -1,0 +1,76 @@
+<section class="hero-section">
+  <div class="container py-12 md:py-16">
+    <div class="grid gap-8 md:grid-cols-2 md:items-center">
+      <div>
+        <p class="subtitle">Welcome to tech shop</p>
+        <h1 class="title">
+          Discover tech & lifestyle products at great prices
+        </h1>
+        <p class="description">
+          Shop curated items across categories. Sign in to save your cart,
+          review products, and more.
+        </p>
+        <div class="mt-6">
+          <a routerLink="/products" class="btn-primary"> Browse Products </a>
+        </div>
+      </div>
+      <div class="hero-images">
+        <div class="grid grid-cols-3 gap-3 p-3 w-full max-w-md">
+          <div class="card">
+            <img
+              src="https://picsum.photos/seed/hero1/320/200"
+              alt="Featured 1"
+            />
+          </div>
+          <div class="card">
+            <img
+              src="https://picsum.photos/seed/hero2/320/200"
+              alt="Featured 2"
+            />
+          </div>
+          <div class="card">
+            <img
+              src="https://picsum.photos/seed/hero3/320/200"
+              alt="Featured 3"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container py-8">
+  <div class="flex items-center justify-between">
+    <h2 class="section-title">Shop by Category</h2>
+    <button
+      *ngIf="activeCategoryId()"
+      (click)="clearFilter()"
+      class="text-primary"
+    >
+      Clear filter
+    </button>
+  </div>
+  <div class="categories mt-4 flex gap-3 overflow-x-auto pb-2">
+    <button
+      *ngFor="let c of categories()"
+      (click)="selectCategory(c.id)"
+      [class.active]="activeCategoryId() === c.id"
+    >
+      {{ c.name }}
+    </button>
+  </div>
+</section>
+
+<section class="container py-10">
+  <div class="flex items-center justify-between">
+    <h2 class="section-title">Popular Products</h2>
+    <a routerLink="/products" class="text-primary hover:underline">View all</a>
+  </div>
+  <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-6">
+    <app-product-card
+      *ngFor="let p of featured()"
+      [product]="p"
+    ></app-product-card>
+  </div>
+</section>
